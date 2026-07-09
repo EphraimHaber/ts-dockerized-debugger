@@ -1,0 +1,32 @@
+services:
+  server:
+    build: .
+    ports:
+      - "3000:3000"
+      - "9229:9229"
+    environment:
+      PORT: "3000"
+      NODE_OPTIONS: "--enable-source-maps"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/dist
+    command: >
+      sh -c "pnpm build &&
+             node --inspect=0.0.0.0:9229 dist/index.js"
+
+  script:
+    profiles: ["script"]
+    build: .
+    ports:
+      - "9229:9229"
+    environment:
+      NODE_OPTIONS: "--enable-source-maps"
+      USER_DATA: "/app/src/data/users.json"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/dist
+    command: >
+      sh -c "pnpm build &&
+             node --inspect-brk=0.0.0.0:9229 dist/scripts/process-users.js"

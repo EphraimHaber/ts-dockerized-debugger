@@ -1,0 +1,29 @@
+{
+  "name": "ts-example",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node --enable-source-maps dist/index.js",
+    "start:debug": "node --enable-source-maps --inspect=0.0.0.0:9229 dist/index.js",
+    "script:debug": "node --enable-source-maps --inspect-brk=0.0.0.0:9229 dist/scripts/process-users.js",
+    "docker:build": "docker build -t ts-example .",
+    "docker:run:server": "docker run --rm -p 3000:3000 -p 9229:9229 --name ts-example-server ts-example",
+    "docker:run:script": "docker run --rm -p 9229:9229 --name ts-example-script ts-example node --inspect-brk=0.0.0.0:9229 dist/scripts/process-users.js",
+    "docker:stop": "docker rm -f ts-example-server ts-example-script 2>/dev/null || true",
+    "docker:up": "docker compose up --build server",
+    "docker:up:script": "docker compose --profile script up --build script",
+    "docker:down": "docker compose --profile script down"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@11.10.0",
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^26.1.0",
+    "tsx": "^4.23.0",
+    "typescript": "^6.0.3"
+  }
+}
